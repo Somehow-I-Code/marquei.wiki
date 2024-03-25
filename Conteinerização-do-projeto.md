@@ -1,4 +1,16 @@
-Para rodar o nosso projeto, tudo o que você precisa é do docker instalado e a partir da raiz do projeto, executar um
+# Primeira execução
+
+Para rodar o nosso projeto, tudo o que você precisa é do docker instalado.
+
+Dentro da pasta `api`, você deve ter um arquivo `.env` com a seguinte chave:
+
+```txt
+DATABASE_URL=postgresql://docker:docker@db:5432/marquei
+```
+
+Atente-se ao `@db:5432` indicando que o serviço de `api` deve se conectar ao banco de dados no container chamado `db` (esse nome é dado lá no arquivo `docker-compose.yml`).
+
+A partir da raiz do projeto, você deve executar um
 ```bash
 make run
 ```
@@ -15,6 +27,26 @@ Esse comando vai iniciar um container vai executar as seguintes operações em s
 - Vai iniciar nosso projeto web na porta 3001
 
 Toda vez que a máquina for executada, um build vai ser feito e quaisquer dependências vão ser instaladas.
+
+## Migrations do Prisma
+
+Com os serviços rodando, precisamos garantir que as configurações do Prisma estão feitas e que as migrations foram executadas e criaram as tabelas no banco de dados.
+
+```bash
+# Acesse a pasta api pra podermos acessar seu container
+cd api
+
+# Acesse o container
+make api
+
+# De dentro do container crie as configs do Prisma
+npx prisma generate
+
+# Execute as migrations para criar as tabelas
+npx prisma migrate dev
+```
+
+Agora você está todo configurado e um simples `make run` na raiz deve resolver seus problemas.
 
 # Concertando problemas
 
@@ -77,4 +109,33 @@ npm i zod
 
 # saia do container
 exit
+```
+
+## Novas migrations
+
+Toda vez que o modelo for alterado por você, as migrations devem ser criadas de dentro do container.
+
+```bash
+cd api
+make api
+
+# Dentro do container criamos a migration
+npx prisma migrate dev --name createUsersTable
+```
+
+Isso vai garantir que as migrations estejam corretamente definidas no modelo do Prisma e no banco de dados.
+
+Quando essa nova migration for enviada para pull request e então mergeadas, tente sempre notificar o canal de `#merges` no slack que uma atualização nas migrations aconteceu e que quem for atualizar sua branch, deve executar o comando para executar a nova migration.
+
+## Novas migrations após um pull da main
+
+Quando você dá um pull na main e lá há novas migrations, você deve sempre acessar o container da `api` e executar as migrations baixadas.
+
+```bash
+make run
+cd api
+make api
+
+# Executa as migrations
+npx prisma migrate dev
 ```
