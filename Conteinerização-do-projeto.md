@@ -3,6 +3,11 @@ Para rodar o nosso projeto, tudo o que você precisa é do docker instalado e a 
 make run
 ```
 
+Se o comando acima falhar dizendo que comando `make` não foi encontrado, basta rodar um
+```bash
+sudo apt-get install make
+```
+
 Esse comando vai iniciar um container vai executar as seguintes operações em sequência:
 - Vai iniciar um container de postgres e expor a porta 5432
 - Vai iniciar um servidor para o prisma studio e expor a porta 5555
