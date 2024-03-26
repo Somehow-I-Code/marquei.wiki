@@ -128,7 +128,7 @@ Com seus containers rodando precisamos criar os modelos e gerar as migrations do
 
 Já as migrations precisam ser executadas apenas dentro do container pois é lá que temos acesso à rede do Docker e podemos conectar o Prisma com o banco de dados.
 
-Para atingir esses objetivos vamos executar es passos a seguir.
+Para atingir esses objetivos vamos executar os passos a seguir.
 
 ```bash
 # a partir da raiz do projeto
